@@ -55,12 +55,12 @@ describe('ExternalCalendarService', () => {
 	describe('message', () => {
 		it('names the reason', () => {
 			const error = { field: 'password' as const, reason: 'credentials_rejected' as const, retryAfter: null };
-			expect(service.message(error, en.calendar, en.layout)).toBe(en.calendar.connect_error_credentials_rejected);
+			expect(service.message(error, en.calendar, en.layout, 'en')).toBe(en.calendar.connect_error_credentials_rejected);
 		});
 
 		it('tells how long to wait when rate limited', () => {
-			expect(service.message(service.rateLimited(90), en.calendar, en.layout)).toBe('Too many attempts. Please try again in 2 minutes.');
-			expect(service.message(service.rateLimited(null), en.calendar, en.layout)).toBe(en.layout.rate_limited);
+			expect(service.message(service.rateLimited(90), en.calendar, en.layout, 'en')).toBe('Too many attempts. Please try again in 2 minutes.');
+			expect(service.message(service.rateLimited(null), en.calendar, en.layout, 'en')).toBe(en.layout.rate_limited);
 		});
 	});
 

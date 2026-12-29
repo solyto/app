@@ -16,7 +16,15 @@
 
 	function calendarCount(): string {
 		const count = externalCalendars.connectedCount(account);
-		return pluralize(count, ts.get.calendar.account_calendars_singular, ts.get.calendar.account_calendars_plural);
+		const calendar = ts.get.calendar;
+		return pluralize(
+			count,
+			ts.locale,
+			calendar.account_calendars_singular,
+			calendar.account_calendars_plural,
+			calendar.account_calendars_few,
+			calendar.account_calendars_many
+		);
 	}
 
 	function addCalendars(): void {

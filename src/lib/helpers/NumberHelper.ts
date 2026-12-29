@@ -19,7 +19,7 @@ export function formatCurrency(
 	language: string | null | undefined
 ): string {
 	const code = currency && isFormattableCurrency(currency) ? currency : DEFAULT_CURRENCY;
-	const locale = language || 'en';
+	const locale = moneyLocale(code, language || 'en');
 
 	try {
 		return new Intl.NumberFormat(locale, { style: 'currency', currency: code }).format(amount);
@@ -34,6 +34,10 @@ export function formatUserMoney(amount: number, settings: MoneySettings | null |
 
 export function userMoneyFormatKey(settings: MoneySettings | null | undefined): string {
 	return `${settings?.currency || DEFAULT_CURRENCY}-${settings?.language || 'en'}`;
+}
+
+function moneyLocale(currency: string, language: string): string {
+	return currency === 'INR' && language === 'en' ? 'en-IN' : language;
 }
 
 function isFormattableCurrency(code: string): boolean {

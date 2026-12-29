@@ -17,7 +17,8 @@
 		{ value: 'fr', label: ts.get.settings.french },
 		{ value: 'es', label: ts.get.settings.spanish },
 		{ value: 'it', label: ts.get.settings.italian },
-		{ value: 'ru', label: ts.get.settings.russian }
+		{ value: 'ru', label: ts.get.settings.russian },
+		{ value: 'pl', label: ts.get.settings.polish }
 	];
 
 	const timezoneOptions = getTimeZones()

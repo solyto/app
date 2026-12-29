@@ -5,10 +5,11 @@ import { contactImportState } from '../helpers/factories';
 const service = new ContactImportService();
 
 describe('defaultAddressBookName', () => {
-	it('strips the .vcf and .vcard extensions in any case', () => {
+	it('strips the .vcf, .vcard and .csv extensions in any case', () => {
 		expect(service.defaultAddressBookName('Friends.vcf')).toBe('Friends');
 		expect(service.defaultAddressBookName('contacts.VCF')).toBe('contacts');
 		expect(service.defaultAddressBookName('Work.vcard')).toBe('Work');
+		expect(service.defaultAddressBookName('Google.CSV')).toBe('Google');
 	});
 
 	it('keeps names without the extension and inner dots', () => {

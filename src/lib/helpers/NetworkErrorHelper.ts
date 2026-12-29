@@ -1,6 +1,6 @@
 import { NetworkError, RateLimitedError } from '$lib/services/ApiService';
 import type { ClipboardRecords, LayoutRecords, SettingsRecords } from '$lib/types/translation';
-import { pluralize } from '$lib/helpers/FormatHelper';
+import { pluralize, type PluralForms } from '$lib/helpers/FormatHelper';
 
 const NOTIFY_INTERVAL_MS = 5000;
 
@@ -32,34 +32,47 @@ export function createNetworkErrorHandler(
 	};
 }
 
-export function rateLimitedMessage(retryAfter: number | null, layout: LayoutRecords): string {
+export function rateLimitedMessage(retryAfter: number | null, layout: LayoutRecords, locale: string): string {
 	if (retryAfter === null) return layout.rate_limited;
 
-	return pluralize(waitInUnits(retryAfter, 60), layout.rate_limited_minutes_singular, layout.rate_limited_minutes_plural);
+	return pluralize(
+		waitInUnits(retryAfter, 60),
+		locale,
+		layout.rate_limited_minutes_singular,
+		layout.rate_limited_minutes_plural,
+		layout.rate_limited_minutes_few,
+		layout.rate_limited_minutes_many
+	);
 }
 
-export function exportRateLimitedMessage(retryAfter: number | null, settings: SettingsRecords): string {
+export function exportRateLimitedMessage(retryAfter: number | null, settings: SettingsRecords, locale: string): string {
 	return waitInHoursMessage(
 		retryAfter,
 		settings.export_rate_limited,
+		locale,
 		settings.export_rate_limited_hours_singular,
-		settings.export_rate_limited_hours_plural
+		settings.export_rate_limited_hours_plural,
+		settings.export_rate_limited_hours_few,
+		settings.export_rate_limited_hours_many
 	);
 }
 
-export function clipboardFileLimitMessage(retryAfter: number | null, clipboard: ClipboardRecords): string {
+export function clipboardFileLimitMessage(retryAfter: number | null, clipboard: ClipboardRecords, locale: string): string {
 	return waitInHoursMessage(
 		retryAfter,
 		clipboard.file_limit_reached,
+		locale,
 		clipboard.file_limit_reached_hours_singular,
-		clipboard.file_limit_reached_hours_plural
+		clipboard.file_limit_reached_hours_plural,
+		clipboard.file_limit_reached_hours_few,
+		clipboard.file_limit_reached_hours_many
 	);
 }
 
-function waitInHoursMessage(retryAfter: number | null, plain: string, singular: string, plural: string): string {
+function waitInHoursMessage(retryAfter: number | null, plain: string, locale: string, ...forms: PluralForms): string {
 	if (retryAfter === null) return plain;
 
-	return pluralize(waitInUnits(retryAfter, 3600), singular, plural);
+	return pluralize(waitInUnits(retryAfter, 3600), locale, ...forms);
 }
 
 // Rounded up so the user never retries too early.

@@ -14,7 +14,7 @@ const vcf = new File(['BEGIN:VCARD'], 'Friends.vcf', { type: 'text/vcard' });
 
 async function openFileForm(user: ReturnType<typeof userEvent.setup>, props: Record<string, unknown> = {}): Promise<void> {
 	renderWithContext(ContactImportModalHarness, props);
-	await user.click(screen.getByRole('button', { name: '.vcf file' }));
+	await user.click(screen.getByRole('button', { name: '.vcf/.csv file' }));
 }
 
 describe('Contacts ImportModal', () => {
@@ -75,6 +75,18 @@ describe('Contacts ImportModal', () => {
 		await user.click(screen.getByRole('button', { name: 'Import' }));
 
 		expect(importFile).toHaveBeenCalledWith(vcf, { type: 'new', name: 'Friends', color: '#0088CC' });
+	});
+
+	it('imports a CSV export like a vCard file', async () => {
+		const user = userEvent.setup();
+		const importFile = vi.spyOn(ContactImport.prototype, 'importFile').mockResolvedValue(null);
+		const csv = new File(['First Name,Last Name'], 'contacts.csv', { type: 'text/csv' });
+		await openFileForm(user);
+
+		await user.upload(screen.getByLabelText('Select File'), csv);
+		await user.click(screen.getByRole('button', { name: 'Import' }));
+
+		expect(importFile).toHaveBeenCalledWith(csv, { type: 'new', name: 'contacts', color: '#0088CC' });
 	});
 
 	it('keeps a name the user typed before picking the file', async () => {
@@ -142,11 +154,11 @@ describe('Contacts ImportModal', () => {
 		renderWithContext(ContactImportModalHarness, {}, { onReady: (stores) => (notifications = stores.uiNotifications as UiNotifications) });
 		const error = vi.spyOn(notifications!, 'error');
 
-		await user.click(screen.getByRole('button', { name: '.vcf file' }));
+		await user.click(screen.getByRole('button', { name: '.vcf/.csv file' }));
 		await user.upload(screen.getByLabelText('Select File'), vcf);
 		await user.click(screen.getByRole('button', { name: 'Import' }));
 
-		expect(error).toHaveBeenCalledWith(expect.stringContaining('.vcf file of at most 25 MB'));
+		expect(error).toHaveBeenCalledWith(expect.stringContaining('.vcf or .csv file of at most 25 MB'));
 	});
 
 	it('shows the progress of a running import', () => {

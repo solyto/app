@@ -6,7 +6,7 @@ export type ContactImportView = 'start' | 'select' | 'progress' | 'finished' | '
 
 export default class ContactImportService {
 	defaultAddressBookName(fileName: string): string {
-		return fileName.replace(/\.(vcf|vcard)$/i, '');
+		return fileName.replace(/\.(vcf|vcard|csv)$/i, '');
 	}
 
 	fileRequest(file: File, target: ImportFileTarget): FormData {

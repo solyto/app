@@ -133,36 +133,36 @@ describe('buildDaySummary', () => {
 
 describe('buildPeriodSummary', () => {
 	it('returns an empty string for no check-ins', () => {
-		expect(buildPeriodSummary([], all, records())).toBe('');
+		expect(buildPeriodSummary([], all, records(), 'en')).toBe('');
 	});
 
 	it('applies the consistently qualifier for very high averages', () => {
 		const p = records();
-		const result = buildPeriodSummary([checkIn({ mood: 4 }), checkIn({ mood: 5 })], all, p);
+		const result = buildPeriodSummary([checkIn({ mood: 4 }), checkIn({ mood: 5 })], all, p, 'en');
 		expect(result).toBe('Consistently mood-5.');
 	});
 
 	it('applies the generally qualifier for medium-high averages', () => {
 		const p = records();
-		const result = buildPeriodSummary([checkIn({ mood: 3 }), checkIn({ mood: 4 })], all, p);
+		const result = buildPeriodSummary([checkIn({ mood: 3 }), checkIn({ mood: 4 })], all, p, 'en');
 		expect(result).toBe('Generally mood-4.');
 	});
 
 	it('applies the often qualifier for low averages', () => {
 		const p = records();
-		const result = buildPeriodSummary([checkIn({ mood: 2 }), checkIn({ mood: 3 })], all, p);
+		const result = buildPeriodSummary([checkIn({ mood: 2 }), checkIn({ mood: 3 })], all, p, 'en');
 		expect(result).toBe('Often mood-3.');
 	});
 
 	it('uses the singular sports phrase for one sports day', () => {
 		const p = records();
-		const result = buildPeriodSummary([checkIn({ sports: 1 })], all, p);
+		const result = buildPeriodSummary([checkIn({ sports: 1 })], all, p, 'en');
 		expect(result).toBe('One sports day.');
 	});
 
 	it('uses the plural sports phrase with the count', () => {
 		const p = records();
-		const result = buildPeriodSummary([checkIn({ sports: 1 }), checkIn({ sports: 3 })], all, p);
+		const result = buildPeriodSummary([checkIn({ sports: 1 }), checkIn({ sports: 3 })], all, p, 'en');
 		expect(result).toBe('2 sports days.');
 	});
 });

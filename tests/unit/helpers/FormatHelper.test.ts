@@ -23,12 +23,32 @@ describe('nl2br', () => {
 
 describe('pluralize', () => {
 	it('uses the singular for exactly one', () => {
-		expect(pluralize(1, 'one feed', '{n} feeds')).toBe('one feed');
+		expect(pluralize(1, 'en', 'one feed', '{n} feeds')).toBe('one feed');
 	});
 
 	it('puts the count into the plural otherwise', () => {
-		expect(pluralize(0, 'one feed', '{n} feeds')).toBe('0 feeds');
-		expect(pluralize(12, 'one feed', '{n} feeds')).toBe('12 feeds');
+		expect(pluralize(0, 'en', 'one feed', '{n} feeds')).toBe('0 feeds');
+		expect(pluralize(12, 'en', 'one feed', '{n} feeds')).toBe('12 feeds');
+	});
+
+	it('picks the Polish few and many forms', () => {
+		const forms = ['1 kanał', '{n} kanału', '{n} kanały', '{n} kanałów'] as const;
+
+		expect(pluralize(1, 'pl', ...forms)).toBe('1 kanał');
+		expect(pluralize(2, 'pl', ...forms)).toBe('2 kanały');
+		expect(pluralize(5, 'pl', ...forms)).toBe('5 kanałów');
+		expect(pluralize(12, 'pl', ...forms)).toBe('12 kanałów');
+		expect(pluralize(22, 'pl', ...forms)).toBe('22 kanały');
+	});
+
+	it('falls back to the plural when a form is missing', () => {
+		expect(pluralize(2, 'pl', '1 kanał', '{n} kanałów')).toBe('2 kanałów');
+		expect(pluralize(5, 'ru', 'one', '{n} many')).toBe('5 many');
+	});
+
+	it('keeps the singular for exactly one even where other counts share its category', () => {
+		expect(pluralize(21, 'ru', 'one', '{n} other')).toBe('21 other');
+		expect(pluralize(0, 'fr', 'one', '{n} other')).toBe('0 other');
 	});
 });
 

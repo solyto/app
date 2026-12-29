@@ -3,6 +3,9 @@
 	import type { Link, LinkCategory } from '$lib/types/library_link';
 	import { LinkLibrary } from '$lib/state/LinkLibrary.svelte';
 	import { getLoadingIndicator } from '$lib/state/LoadingIndicator.svelte';
+	import { getUiNotifications } from '$lib/state/UiNotifications.svelte';
+	import { getTranslation } from '$lib/state/Translation.svelte';
+	import { longPress } from '$lib/helpers/ContextMenuHelper';
 	import { formatDate } from '$lib/helpers/DateHelper';
 	import { grabFaviconFromUrl } from '$lib/helpers/ImageHelper';
 	import TagFlexList from '$lib/components/tags/TagFlexList.svelte';
@@ -17,6 +20,8 @@
 	} = $props();
 
 	const loadingIndicator = getLoadingIndicator();
+	const notifications = getUiNotifications();
+	const ts = getTranslation();
 
 	let href = $derived(safeHref(entry.url));
 
@@ -41,6 +46,15 @@
 		await withLoadingIndicator(() => library.delete(entry));
 	}
 
+	async function copyUrl(): Promise<void> {
+		try {
+			await navigator.clipboard.writeText(entry.url);
+		} catch {
+			return;
+		}
+		notifications.success(ts.get.clipboard.copy_success);
+	}
+
 	function startDrag(): void {
 		library.draggedEntry = entry;
 	}
@@ -63,6 +77,7 @@
 	draggable="true"
 	ondragstart={startDrag}
 	ondragend={endDrag}
+	use:longPress={copyUrl}
 	in:fade
 >
 	<img src={grabFaviconFromUrl(entry.url)} alt="" class="h-5 w-5 shrink-0" />

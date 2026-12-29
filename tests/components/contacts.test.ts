@@ -4,6 +4,7 @@ import type { Component } from 'svelte';
 import { setContacts, type Contacts } from '$lib/state/Contacts.svelte';
 import type { LoadingIndicator } from '$lib/state/LoadingIndicator.svelte';
 import ContactEdit from '$lib/components/contacts/ContactEdit.svelte';
+import ContactDetail from '$lib/components/contacts/ContactDetail.svelte';
 import AddressBookCreateModal from '$lib/components/contacts/AddressBookCreateModal.svelte';
 import AddressBookEdit from '$lib/components/contacts/AddressBookEdit.svelte';
 import { renderWithContext } from './helpers/context';
@@ -31,6 +32,21 @@ function renderContacts(component: Component<any>, seed: (contacts: Contacts) =>
 async function type(placeholder: string, value: string): Promise<void> {
 	await fireEvent.input(screen.getByPlaceholderText(placeholder), { target: { value } });
 }
+
+describe('Contact detail', () => {
+	it('opens the open contact for editing from the mobile bottom sheet', async () => {
+		const alice = contact();
+		const contacts = renderContacts(ContactDetail, (store) => {
+			store.activeContact = alice;
+			store.closeDetailModal = vi.fn();
+			store.openCreateModal = vi.fn();
+		});
+
+		await fireEvent.click(document.querySelector('.lucide-pen')!.closest('button')!);
+
+		expect(contacts.openCreateModal).toHaveBeenCalledWith(alice);
+	});
+});
 
 describe('Contact form', () => {
 	it('sends a new contact with the name parts joined and lists as JSON', async () => {

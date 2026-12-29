@@ -175,7 +175,15 @@
 	}
 
 	function selectedLabel(): string {
-		return pluralize(selected.length, ts.get.feeds.import_selected_singular, ts.get.feeds.import_selected_plural);
+		const feeds = ts.get.feeds;
+		return pluralize(
+			selected.length,
+			ts.locale,
+			feeds.import_selected_singular,
+			feeds.import_selected_plural,
+			feeds.import_selected_few,
+			feeds.import_selected_many
+		);
 	}
 
 	function progressLabel(state: FeedImportState): string {

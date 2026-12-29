@@ -65,7 +65,7 @@
 			const weekDates = dates.filter((d: Date) => getUrlFormat(getStartOfWeek(d, weekStart)) === start);
 			const checkIns = getCheckInsForDates(weekDates);
 			if (checkIns.length < 2) continue;
-			const text = buildPeriodSummary(checkIns, trackers, p);
+			const text = buildPeriodSummary(checkIns, trackers, p, ts.locale);
 			if (text) rows.push({ key: label, label, text });
 		}
 
@@ -82,7 +82,7 @@
 			);
 			const checkIns = getCheckInsForDates(monthDates);
 			if (checkIns.length < 2) continue;
-			const text = buildPeriodSummary(checkIns, trackers, p);
+			const text = buildPeriodSummary(checkIns, trackers, p, ts.locale);
 			if (text) rows.push({ key: label, label, text });
 		}
 

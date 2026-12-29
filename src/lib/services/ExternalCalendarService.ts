@@ -33,7 +33,7 @@ export default class ExternalCalendarService {
 		return { field: null, reason: 'rate_limited', retryAfter };
 	}
 
-	message(error: ExternalAccountError, calendar: CalendarRecords, layout: LayoutRecords): string {
+	message(error: ExternalAccountError, calendar: CalendarRecords, layout: LayoutRecords, locale: string): string {
 		switch (error.reason) {
 			case 'url_not_allowed':
 				return calendar.connect_error_url_not_allowed;
@@ -46,7 +46,7 @@ export default class ExternalCalendarService {
 			case 'credentials_rejected':
 				return calendar.connect_error_credentials_rejected;
 			case 'rate_limited':
-				return rateLimitedMessage(error.retryAfter, layout);
+				return rateLimitedMessage(error.retryAfter, layout, locale);
 			default:
 				return calendar.connect_error_failed;
 		}

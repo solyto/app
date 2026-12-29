@@ -2,8 +2,20 @@ export function nl2br(text: string): string {
 	return text.replace(/\n/g, '<br>');
 }
 
-export function pluralize(count: number, singular: string, plural: string): string {
-	return count === 1 ? singular : plural.replace('{n}', String(count));
+export type PluralForms = [singular: string, plural: string, few?: string, many?: string];
+
+export function pluralize(count: number, locale: string, ...[singular, plural, few, many]: PluralForms): string {
+	if (count === 1) return singular;
+
+	return pluralForm(count, locale, plural, few, many).replace('{n}', String(count));
+}
+
+function pluralForm(count: number, locale: string, plural: string, few?: string, many?: string): string {
+	const category = new Intl.PluralRules(locale).select(count);
+	if (category === 'few' && few) return few;
+	if (category === 'many' && many) return many;
+
+	return plural;
 }
 
 export function truncate(text: string, maxLength: number): string {

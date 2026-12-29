@@ -5,7 +5,7 @@
 	import DateInput from '$lib/components/forms/DateInput.svelte';
 	import NumberInput from '$lib/components/forms/NumberInput.svelte';
 	import { getUrlFormat } from '$lib/helpers/DateHelper';
-	import { pluralize } from '$lib/helpers/FormatHelper';
+	import { pluralize, type PluralForms } from '$lib/helpers/FormatHelper';
 	import { getTranslation } from '$lib/state/Translation.svelte';
 	import RecurrenceRuleService, { INTERVAL_UNITS, MAX_INTERVAL, WEEKDAYS } from '$lib/services/RecurrenceRuleService';
 	import type {
@@ -61,14 +61,14 @@
 
 	function unitLabel(unit: IntervalUnit): string {
 		const calendar = ts.get.calendar;
-		const labels: Record<IntervalUnit, [string, string]> = {
-			day: [calendar.recurrence_unit_day_singular, calendar.recurrence_unit_day_plural],
-			week: [calendar.recurrence_unit_week_singular, calendar.recurrence_unit_week_plural],
-			month: [calendar.recurrence_unit_month_singular, calendar.recurrence_unit_month_plural],
-			year: [calendar.recurrence_unit_year_singular, calendar.recurrence_unit_year_plural]
+		const labels: Record<IntervalUnit, PluralForms> = {
+			day: [calendar.recurrence_unit_day_singular, calendar.recurrence_unit_day_plural, calendar.recurrence_unit_day_few, calendar.recurrence_unit_day_many],
+			week: [calendar.recurrence_unit_week_singular, calendar.recurrence_unit_week_plural, calendar.recurrence_unit_week_few, calendar.recurrence_unit_week_many],
+			month: [calendar.recurrence_unit_month_singular, calendar.recurrence_unit_month_plural, calendar.recurrence_unit_month_few, calendar.recurrence_unit_month_many],
+			year: [calendar.recurrence_unit_year_singular, calendar.recurrence_unit_year_plural, calendar.recurrence_unit_year_few, calendar.recurrence_unit_year_many]
 		};
 
-		return pluralize(selection.interval, ...labels[unit]);
+		return pluralize(selection.interval, ts.locale, ...labels[unit]);
 	}
 
 	function ordinalOptions(): { label: string; value: string }[] {

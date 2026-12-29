@@ -160,7 +160,7 @@
 			}
 		} catch (e) {
 			if (!(e instanceof RateLimitedError)) throw e;
-			notifications.error(clipboardFileLimitMessage(e.retryAfter, ts.get.clipboard));
+			notifications.error(clipboardFileLimitMessage(e.retryAfter, ts.get.clipboard, ts.locale));
 		} finally {
 			loadingIndicator.stop();
 		}

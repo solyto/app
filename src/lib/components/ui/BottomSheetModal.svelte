@@ -3,6 +3,7 @@
 	import { fade, fly } from 'svelte/transition';
 	import { getViewPoint } from '$lib/state/Viewpoint.svelte';
 	import CloseButton from '$lib/components/ui/buttons/CloseButton.svelte';
+	import EditButton from '$lib/components/ui/buttons/EditButton.svelte';
 	import DeleteButton from '$lib/components/ui/buttons/DeleteButton.svelte';
 	import AcceptButton from '$lib/components/ui/buttons/AcceptButton.svelte';
 	import ModalTitle from '$lib/components/ui/ModalTitle.svelte';
@@ -12,6 +13,7 @@
 
 	let {
 		onClose,
+		onEdit,
 		onDelete,
 		onComplete,
 		onRename,
@@ -19,6 +21,7 @@
 		title = null
 	}: {
 		onClose?: () => void | Promise<void>;
+		onEdit?: () => void | Promise<void>;
 		onDelete?: () => void | Promise<void>;
 		onComplete?: (event?: MouseEvent) => void | Promise<void>;
 		onRename?: (title: string) => Promise<boolean>;
@@ -104,6 +107,11 @@
 		{#if onClose}
 			<div class="absolute right-4 z-40" class:top-6={title} class:top-4={!title}>
 				<CloseButton onClick={onClose} inModal={false} />
+			</div>
+		{/if}
+		{#if onEdit}
+			<div class="absolute top-20 right-4 z-40">
+				<EditButton onClick={onEdit} inModal={false} />
 			</div>
 		{/if}
 		{#if onComplete}

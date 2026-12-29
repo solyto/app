@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getTranslation } from '$lib/state/Translation.svelte';
 	import { getRecipeLibrary } from '$lib/state/RecipeLibrary.svelte';
-	import type { Recipe } from '$lib/types/library_recipe';
+	import type { Ingredient, Recipe } from '$lib/types/library_recipe';
 	import { nl2br } from '$lib/helpers/FormatHelper';
 	import DOMPurify from 'dompurify';
 	import DetailModal from '$lib/components/libraries/shared/DetailModal.svelte';
@@ -23,6 +23,13 @@
 
 	function formatAmount(amount: number): string {
 		return parseFloat(amount.toFixed(2)).toString();
+	}
+
+	function quantity(ingredient: Ingredient): string {
+		if (ingredient.amount === null) return ingredient.unit ?? '';
+
+		const amount = formatAmount(ingredient.amount * factor);
+		return ingredient.unit ? `${amount} ${ingredient.unit}` : amount;
 	}
 </script>
 
@@ -68,13 +75,7 @@
 				<ul class="flex flex-col gap-1">
 					{#each entry.ingredients as ingredient, i (i)}
 						<li class="flex gap-2">
-							{#if ingredient.amount !== null}
-								<span class="min-w-16 font-medium">
-									{formatAmount(ingredient.amount * factor)}{ingredient.unit ? ` ${ingredient.unit}` : ''}
-								</span>
-							{:else if ingredient.unit}
-								<span class="min-w-16 font-medium">{ingredient.unit}</span>
-							{/if}
+							<span class="min-w-16 font-medium">{quantity(ingredient)}</span>
 							<span>{ingredient.name}</span>
 						</li>
 					{/each}
@@ -87,7 +88,7 @@
 				<h3 class="font-bold">{ts.get.libraries.recipes.steps}</h3>
 				{#each entry.steps as step, i (i)}
 					<div class="flex flex-row items-start gap-4">
-						<span class="rounded-full bg-c-neutral-1 size-6 flex justify-center items-center text-xs">{i+1}</span>
+						<span class="rounded-full bg-c-neutral-1 dark:bg-s-dark-3 size-6 flex justify-center items-center text-xs">{i+1}</span>
 						<!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitised with DOMPurify -->
 						<div>{@html DOMPurify.sanitize(nl2br(step))}</div>
 					</div>

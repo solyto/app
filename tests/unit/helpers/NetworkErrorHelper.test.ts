@@ -86,39 +86,39 @@ describe('createNetworkErrorHandler', () => {
 
 describe('rateLimitedMessage', () => {
 	it('says "in a moment" without a wait time', () => {
-		expect(rateLimitedMessage(null, en.layout)).toBe(en.layout.rate_limited);
+		expect(rateLimitedMessage(null, en.layout, 'en')).toBe(en.layout.rate_limited);
 	});
 
 	it('rounds the wait up to whole minutes', () => {
-		expect(rateLimitedMessage(61, en.layout)).toBe('Too many attempts. Please try again in 2 minutes.');
+		expect(rateLimitedMessage(61, en.layout, 'en')).toBe('Too many attempts. Please try again in 2 minutes.');
 	});
 
 	it('uses the singular for one minute or less', () => {
-		expect(rateLimitedMessage(60, en.layout)).toBe(en.layout.rate_limited_minutes_singular);
-		expect(rateLimitedMessage(5, en.layout)).toBe(en.layout.rate_limited_minutes_singular);
+		expect(rateLimitedMessage(60, en.layout, 'en')).toBe(en.layout.rate_limited_minutes_singular);
+		expect(rateLimitedMessage(5, en.layout, 'en')).toBe(en.layout.rate_limited_minutes_singular);
 	});
 });
 
 describe('exportRateLimitedMessage', () => {
 	it('keeps the plain message without a wait time', () => {
-		expect(exportRateLimitedMessage(null, en.settings)).toBe(en.settings.export_rate_limited);
+		expect(exportRateLimitedMessage(null, en.settings, 'en')).toBe(en.settings.export_rate_limited);
 	});
 
 	it('rounds the wait up to whole hours', () => {
-		expect(exportRateLimitedMessage(3601, en.settings)).toBe(
+		expect(exportRateLimitedMessage(3601, en.settings, 'en')).toBe(
 			'You can only export once every 24 hours. Try again in 2 hours.'
 		);
-		expect(exportRateLimitedMessage(600, en.settings)).toBe(en.settings.export_rate_limited_hours_singular);
+		expect(exportRateLimitedMessage(600, en.settings, 'en')).toBe(en.settings.export_rate_limited_hours_singular);
 	});
 });
 
 describe('clipboardFileLimitMessage', () => {
 	it('keeps the plain message without a wait time', () => {
-		expect(clipboardFileLimitMessage(null, en.clipboard)).toBe(en.clipboard.file_limit_reached);
+		expect(clipboardFileLimitMessage(null, en.clipboard, 'en')).toBe(en.clipboard.file_limit_reached);
 	});
 
 	it('rounds the wait up to whole hours', () => {
-		expect(clipboardFileLimitMessage(7201, en.clipboard)).toBe('You can upload 10 files per day. Try again in 3 hours.');
-		expect(clipboardFileLimitMessage(60, en.clipboard)).toBe(en.clipboard.file_limit_reached_hours_singular);
+		expect(clipboardFileLimitMessage(7201, en.clipboard, 'en')).toBe('You can upload 10 files per day. Try again in 3 hours.');
+		expect(clipboardFileLimitMessage(60, en.clipboard, 'en')).toBe(en.clipboard.file_limit_reached_hours_singular);
 	});
 });

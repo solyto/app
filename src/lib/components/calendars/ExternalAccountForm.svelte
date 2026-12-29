@@ -46,7 +46,7 @@
 
 	function fieldError(field: ExternalAccountField): string | null {
 		if (error === null || error.field !== field) return null;
-		return externalCalendars.service.message(error, ts.get.calendar, ts.get.layout);
+		return externalCalendars.service.message(error, ts.get.calendar, ts.get.layout, ts.locale);
 	}
 
 	function inputId(field: ExternalAccountField): string {
@@ -59,7 +59,7 @@
 
 	function generalError(): string | null {
 		if (error === null || isShownField(error.field)) return null;
-		return externalCalendars.service.message(error, ts.get.calendar, ts.get.layout);
+		return externalCalendars.service.message(error, ts.get.calendar, ts.get.layout, ts.locale);
 	}
 
 	function isShownField(field: ExternalAccountField | null): boolean {

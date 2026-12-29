@@ -91,7 +91,7 @@
 	const handleUnhandledRejection = createNetworkErrorHandler(
 		() => loadingIndicator.stop(),
 		() => notifications.error(ts.get.layout.network_error),
-		(error) => notifications.error(rateLimitedMessage(error.retryAfter, ts.get.layout))
+		(error) => notifications.error(rateLimitedMessage(error.retryAfter, ts.get.layout, ts.locale))
 	);
 
 	auth.setSessionExpiredHandler(handleSessionExpired);

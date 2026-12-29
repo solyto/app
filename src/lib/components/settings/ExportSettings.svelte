@@ -92,7 +92,7 @@
 			}
 		} catch (e) {
 			if (!(e instanceof RateLimitedError) || e.code !== 'export_rate_limited') throw e;
-			uiNotifications.error(exportRateLimitedMessage(e.retryAfter, ts.get.settings));
+			uiNotifications.error(exportRateLimitedMessage(e.retryAfter, ts.get.settings, ts.locale));
 		} finally {
 			loading = false;
 		}

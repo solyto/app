@@ -50,6 +50,12 @@ describe('Localization settings', () => {
 		expect(screen.getByDisplayValue('USD $')).toBeInTheDocument();
 	});
 
+	it('offers the Indian rupee with its symbol', () => {
+		renderSettings();
+
+		expect(screen.getByRole('option', { name: 'INR ₹' })).toBeInTheDocument();
+	});
+
 	it('shows only the code when a currency has no symbol of its own', () => {
 		renderSettings();
 

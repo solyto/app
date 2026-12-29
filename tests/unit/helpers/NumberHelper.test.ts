@@ -86,6 +86,12 @@ describe('formatCurrency', () => {
 		expect(formatCurrency(10, 'CAD', 'en')).toContain('CA$');
 	});
 
+	it('groups rupees the Indian way in English only', () => {
+		expect(formatCurrency(1234567.5, 'INR', 'en')).toBe('₹12,34,567.50');
+		expect(formatCurrency(1234567.5, 'INR', 'de')).toBe(new Intl.NumberFormat('de', { style: 'currency', currency: 'INR' }).format(1234567.5));
+		expect(formatCurrency(1234567.5, 'USD', 'en')).toBe('$1,234,567.50');
+	});
+
 	it('formats any ISO code, not only the ones the picker offers', () => {
 		expect(formatCurrency(10, 'JPY', 'en')).toBe('¥10');
 		expect(formatCurrency(10, 'SEK', 'en')).toContain('SEK');

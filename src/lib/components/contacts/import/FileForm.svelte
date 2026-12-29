@@ -61,7 +61,8 @@
 
 <div class="flex flex-col gap-3">
 	<ModalFormRow label={ts.get.layout.file}>
-		<FileUpload accept=".vcf,.vcard,text/vcard,text/x-vcard" onfile={pick} />
+		<FileUpload accept=".vcf,.vcard,text/vcard,text/x-vcard,.csv,text/csv" onfile={pick} />
+		<p class="mt-1 text-xs text-c-neutral-4 dark:text-c-neutral-5">{ts.get.contacts.import_file_hint}</p>
 	</ModalFormRow>
 	{#if targets.length > 0}
 		<ModalFormRow label={ts.get.layout.import_into}>

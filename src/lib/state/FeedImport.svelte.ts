@@ -178,7 +178,16 @@ export class FeedImport {
 		if (this.modalOpen) return;
 
 		const added = this.service.group(state).added.length;
-		this.notifications.success(pluralize(added, this.ts.get.feeds.import_finished_singular, this.ts.get.feeds.import_finished_plural));
+		const feeds = this.ts.get.feeds;
+		const message = pluralize(
+			added,
+			this.ts.locale,
+			feeds.import_finished_singular,
+			feeds.import_finished_plural,
+			feeds.import_finished_few,
+			feeds.import_finished_many
+		);
+		this.notifications.success(message);
 	}
 
 	private stopPolling(): void {

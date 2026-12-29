@@ -54,7 +54,7 @@
 			in:scale
 		>
 			{#if rateLimit}
-				<span>{rateLimitedMessage(rateLimit.retryAfter, ts.get.layout)}</span>
+				<span>{rateLimitedMessage(rateLimit.retryAfter, ts.get.layout, ts.locale)}</span>
 			{:else if status || errors.includes('already_verified')}
 				<span>{ts.get.auth.verify_success}</span>
 				{#if deepLinkUrl}

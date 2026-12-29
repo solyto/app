@@ -47,7 +47,15 @@
 	}
 
 	function projectCount(count: number): string {
-		return pluralize(count, ts.get.layout.licenses_projects_singular, ts.get.layout.licenses_projects_plural);
+		const layout = ts.get.layout;
+		return pluralize(
+			count,
+			ts.locale,
+			layout.licenses_projects_singular,
+			layout.licenses_projects_plural,
+			layout.licenses_projects_few,
+			layout.licenses_projects_many
+		);
 	}
 </script>
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { contextMenu } from '$lib/helpers/ContextMenuHelper';
+import { contextMenu, longPress } from '$lib/helpers/ContextMenuHelper';
 
 function pointer(type: string, pointerType: string, x: number, y: number): MouseEvent {
 	const event = new MouseEvent(type, { bubbles: true, clientX: x, clientY: y });
@@ -96,5 +96,68 @@ describe('contextMenu', () => {
 
 		expect(open).not.toHaveBeenCalled();
 		expect(next).toHaveBeenCalledWith(1, 2);
+	});
+});
+
+describe('contextMenu after a long-press', () => {
+	it('does not open twice when the browser also fires contextmenu', () => {
+		node.dispatchEvent(pointer('pointerdown', 'touch', 30, 40));
+		vi.advanceTimersByTime(500);
+		node.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 30, clientY: 40 }));
+
+		expect(open).toHaveBeenCalledOnce();
+	});
+});
+
+describe('longPress', () => {
+	let onLongPress: ReturnType<typeof vi.fn<(x: number, y: number) => void>>;
+	let press: ReturnType<typeof longPress>;
+
+	beforeEach(() => {
+		action.destroy();
+		onLongPress = vi.fn<(x: number, y: number) => void>();
+		press = longPress(node, onLongPress);
+	});
+
+	afterEach(() => press.destroy());
+
+	it('fires on a touch long-press', () => {
+		node.dispatchEvent(pointer('pointerdown', 'touch', 30, 40));
+		vi.advanceTimersByTime(500);
+
+		expect(onLongPress).toHaveBeenCalledWith(30, 40);
+	});
+
+	it('leaves the browser menu alone on right-click', () => {
+		node.dispatchEvent(pointer('pointerdown', 'mouse', 10, 20));
+		const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 10, clientY: 20 });
+		node.dispatchEvent(event);
+
+		expect(onLongPress).not.toHaveBeenCalled();
+		expect(event.defaultPrevented).toBe(false);
+	});
+
+	it('takes over the contextmenu of a touch long-press', () => {
+		node.dispatchEvent(pointer('pointerdown', 'touch', 30, 40));
+		const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 30, clientY: 40 });
+		node.dispatchEvent(event);
+		vi.advanceTimersByTime(500);
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(onLongPress).toHaveBeenCalledOnce();
+	});
+
+	it('blocks a native drag started by touch but not by mouse', () => {
+		node.dispatchEvent(pointer('pointerdown', 'touch', 30, 40));
+		const touchDrag = new Event('dragstart', { bubbles: true, cancelable: true });
+		node.dispatchEvent(touchDrag);
+
+		node.dispatchEvent(pointer('pointerup', 'touch', 30, 40));
+		node.dispatchEvent(pointer('pointerdown', 'mouse', 30, 40));
+		const mouseDrag = new Event('dragstart', { bubbles: true, cancelable: true });
+		node.dispatchEvent(mouseDrag);
+
+		expect(touchDrag.defaultPrevented).toBe(true);
+		expect(mouseDrag.defaultPrevented).toBe(false);
 	});
 });

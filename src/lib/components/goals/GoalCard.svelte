@@ -5,6 +5,7 @@
 	import { goalProgressParts, trackerLabel } from '$lib/helpers/CheckInHelper';
 	import GoalService from '$lib/services/GoalService';
 	import { formatDateWithoutYear, parseUrlFormat } from '$lib/helpers/DateHelper';
+	import { pluralize } from '$lib/helpers/FormatHelper';
 	import TrackerGlyph from '$lib/components/check-in/TrackerGlyph.svelte';
 	import IconCheck from '$lib/icons/lucide/check.svelte';
 	import GoalBar from '$lib/components/goals/GoalBar.svelte';
@@ -46,7 +47,8 @@
 	}
 
 	function daysLeftText(days: number): string {
-		return days === 1 ? ts.get.goals.last_day : ts.get.goals.days_left.replace('{n}', String(days));
+		const goals = ts.get.goals;
+		return pluralize(days, ts.locale, goals.last_day, goals.days_left, goals.days_left_few, goals.days_left_many);
 	}
 </script>
 

@@ -6,10 +6,11 @@ import { fr } from '$lib/i18n/fr';
 import { es } from '$lib/i18n/es';
 import { it } from '$lib/i18n/it';
 import { ru } from '$lib/i18n/ru';
+import { pl } from '$lib/i18n/pl';
 import { browser } from '$app/environment';
 import { type Auth, getAuth } from '$lib/state/Auth.svelte';
 
-const LANGUAGE_FILES: Record<Language, LanguageFile> = { en, de, fr, es, it, ru };
+const LANGUAGE_FILES: Record<Language, LanguageFile> = { en, de, fr, es, it, ru, pl };
 
 function isSupported(code: string): code is Language {
 	return Object.hasOwn(LANGUAGE_FILES, code);

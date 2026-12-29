@@ -1,4 +1,4 @@
-export type Language = 'en' | 'de' | 'fr' | 'es' | 'it' | 'ru';
+export type Language = 'en' | 'de' | 'fr' | 'es' | 'it' | 'ru' | 'pl';
 
 export interface LayoutRecords {
 	modal_explanation: string;
@@ -24,6 +24,8 @@ export interface LayoutRecords {
 	licenses_intro: string;
 	licenses_projects_singular: string;
 	licenses_projects_plural: string;
+	licenses_projects_few?: string;
+	licenses_projects_many?: string;
 	licenses_full_texts: string;
 	reload: string;
 	remove: string;
@@ -32,6 +34,8 @@ export interface LayoutRecords {
 	rate_limited: string;
 	rate_limited_minutes_singular: string;
 	rate_limited_minutes_plural: string;
+	rate_limited_minutes_few?: string;
+	rate_limited_minutes_many?: string;
 	previous_page: string;
 	next_page: string;
 	page_of: string;
@@ -90,6 +94,7 @@ export interface SettingsRecords {
 	spanish: string;
 	italian: string;
 	russian: string;
+	polish: string;
 	tags: string;
 	new_tag: string;
 	localization: string;
@@ -141,6 +146,8 @@ export interface SettingsRecords {
 	export_rate_limited: string;
 	export_rate_limited_hours_singular: string;
 	export_rate_limited_hours_plural: string;
+	export_rate_limited_hours_few?: string;
+	export_rate_limited_hours_many?: string;
 	export_next_available: string;
 	export_expired: string;
 	export_download_failed: string;
@@ -458,6 +465,8 @@ export interface CheckInSummaryRecords {
 	period_qualifier_often: string;
 	period_sports_singular: string;
 	period_sports_plural: string;
+	period_sports_few?: string;
+	period_sports_many?: string;
 	period_this_week: string;
 	period_last_week: string;
 	period_this_month: string;
@@ -1001,6 +1010,8 @@ export interface FeedRecords {
 	import_select_none: string;
 	import_selected_singular: string;
 	import_selected_plural: string;
+	import_selected_few?: string;
+	import_selected_many?: string;
 	import_already_subscribed: string;
 	import_button: string;
 	import_progress: string;
@@ -1014,6 +1025,8 @@ export interface FeedRecords {
 	import_in_progress: string;
 	import_finished_singular: string;
 	import_finished_plural: string;
+	import_finished_few?: string;
+	import_finished_many?: string;
 	import_another: string;
 	import_close: string;
 	import_retry: string;
@@ -1089,12 +1102,20 @@ export interface CalendarRecords {
 	recurrence_unit_on_weekday: string;
 	recurrence_unit_day_singular: string;
 	recurrence_unit_day_plural: string;
+	recurrence_unit_day_few?: string;
+	recurrence_unit_day_many?: string;
 	recurrence_unit_week_singular: string;
 	recurrence_unit_week_plural: string;
+	recurrence_unit_week_few?: string;
+	recurrence_unit_week_many?: string;
 	recurrence_unit_month_singular: string;
 	recurrence_unit_month_plural: string;
+	recurrence_unit_month_few?: string;
+	recurrence_unit_month_many?: string;
 	recurrence_unit_year_singular: string;
 	recurrence_unit_year_plural: string;
+	recurrence_unit_year_few?: string;
+	recurrence_unit_year_many?: string;
 	recurrence_ends: string;
 	recurrence_ends_never: string;
 	recurrence_ends_on_date: string;
@@ -1214,6 +1235,8 @@ export interface CalendarRecords {
 	connect_error_failed: string;
 	account_calendars_singular: string;
 	account_calendars_plural: string;
+	account_calendars_few?: string;
+	account_calendars_many?: string;
 	account_add_calendars: string;
 	account_no_calendars_hint: string;
 	account_change_password: string;
@@ -1243,6 +1266,7 @@ export interface ContactRecords {
 	import_contacts_running: string;
 	import_source_carddav: string;
 	import_source_file: string;
+	import_file_hint: string;
 	import_target_new: string;
 	import_imported: string;
 	import_skipped: string;
@@ -1353,6 +1377,8 @@ export interface ClipboardRecords {
 	file_limit_reached: string;
 	file_limit_reached_hours_singular: string;
 	file_limit_reached_hours_plural: string;
+	file_limit_reached_hours_few?: string;
+	file_limit_reached_hours_many?: string;
 	file_download_error: string;
 	image_load_error: string;
 	download: string;
@@ -1649,6 +1675,8 @@ export interface GoalRecords {
 	unit_average: string;
 	notify_when_reached: string;
 	days_left: string;
+	days_left_few?: string;
+	days_left_many?: string;
 	last_day: string;
 	history_summary_day: string;
 	history_summary_week: string;

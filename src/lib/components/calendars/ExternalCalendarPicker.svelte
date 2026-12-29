@@ -53,7 +53,7 @@
 	}
 
 	function errorMessage(): string | null {
-		return error ? externalCalendars.service.message(error, ts.get.calendar, ts.get.layout) : null;
+		return error ? externalCalendars.service.message(error, ts.get.calendar, ts.get.layout, ts.locale) : null;
 	}
 
 	function changePassword(): void {

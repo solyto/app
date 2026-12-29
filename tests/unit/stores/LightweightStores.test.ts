@@ -8,6 +8,7 @@ import type { Language } from '$lib/types/translation';
 import { en } from '$lib/i18n/en';
 import { de } from '$lib/i18n/de';
 import { ru } from '$lib/i18n/ru';
+import { pl } from '$lib/i18n/pl';
 
 describe('LoadingIndicator', () => {
 	it('starts and stops', () => {
@@ -111,6 +112,14 @@ describe('Translation', () => {
 
 		expect(ts.locale).toBe('de');
 		expect(ts.get).toBe(de);
+	});
+
+	it('switches to Polish', () => {
+		const ts = translation();
+		ts.changeLanguage('pl');
+
+		expect(ts.locale).toBe('pl');
+		expect(ts.get).toBe(pl);
 	});
 
 	it('falls back to English for an unknown language', () => {

@@ -13,7 +13,7 @@
 
 	const TOTAL_STEPS = 4;
 	const SHOW_DELAY_MS = 50;
-	const LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'ru'];
+	const LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'ru', 'pl'];
 
 	const ts = getTranslation();
 	const auth = getAuth();

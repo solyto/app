@@ -98,7 +98,8 @@ function getQualifier(avg: number, p: CheckInSummaryRecords): string {
 export function buildPeriodSummary(
 	checkIns: CheckIn[],
 	enabledTrackers: CheckInType[],
-	p: CheckInSummaryRecords
+	p: CheckInSummaryRecords,
+	locale: string
 ): string {
 	if (checkIns.length === 0) return '';
 
@@ -113,7 +114,7 @@ export function buildPeriodSummary(
 			if (tracker === 'sports') {
 				const count = checkIns.filter((c) => c.sports !== null).length;
 				if (count === 0) continue;
-				const phrase = pluralize(count, p.period_sports_singular, p.period_sports_plural);
+				const phrase = pluralize(count, locale, p.period_sports_singular, p.period_sports_plural, p.period_sports_few, p.period_sports_many);
 				// value 3 = neutral so sports never triggers contrast logic
 				items.push({ tracker, value: 3, phrase });
 				continue;
@@ -146,5 +147,5 @@ export function buildPeriodSummary(
 export function getDayLabel(date: Date, p: CheckInSummaryRecords): string {
 	if (isDateToday(date)) return p.day_today;
 	if (isDateYesterday(date)) return p.day_yesterday;
-	return p[`day_${date.getDay()}` as keyof CheckInSummaryRecords];
+	return p[`day_${date.getDay() as 0 | 1 | 2 | 3 | 4 | 5 | 6}`];
 }
